@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>RTI Reply Tracker</title>
+<meta name="claude:search" content="A tracker for Right to Information (RTI) applications in India. Log each application, see reply and appeal deadlines counted automatically under the RTI Act 2005, flag deemed refusals, record replies, first and second appeals, and export your data. Includes login, editing and appeal letter drafts. Works like a case diary or deadline tracker.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Source+Serif+4:wght@600;700&display=swap">
+<style>
+:root{--bg:#eef1f5;--sf:#fff;--tx:#14213d;--mu:#5b6678;--bd:#d3d9e2;--ac:#1f3a93;--ac2:#e5eafa;--rd:#b42318;--rd2:#fdebe9;--am:#8a4b08;--am2:#fdf0dc;--gn:#146c43;--gn2:#e2f4ea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1523;--sf:#182033;--tx:#e8ecf5;--mu:#9aa6bd;--bd:#2c3752;--ac:#8fa8ff;--ac2:#212c52;--rd:#ff8a80;--rd2:#3a1c1f;--am:#f5b86a;--am2:#3a2a12;--gn:#6fdca0;--gn2:#173326;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1523;--sf:#182033;--tx:#e8ecf5;--mu:#9aa6bd;--bd:#2c3752;--ac:#8fa8ff;--ac2:#212c52;--rd:#ff8a80;--rd2:#3a1c1f;--am:#f5b86a;--am2:#3a2a12;--gn:#6fdca0;--gn2:#173326;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 "Public Sans",system-ui,sans-serif}
+.w{max-width:860px;margin:0 auto;padding:16px 14px 80px}
+header{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:14px}
+h1{font:700 24px/1.1 "Source Serif 4",Georgia,serif;margin:0}
+.sub{color:var(--mu);font-size:13px;margin-top:3px}
+button,input,select,textarea{font:inherit;color:inherit}
+.b{border:1px solid var(--bd);background:var(--sf);border-radius:6px;padding:7px 12px;cursor:pointer;min-height:36px}
+.b:hover{border-color:var(--ac)}.b:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.b.p{background:var(--ac);color:#fff;border-color:var(--ac)}:root[data-theme="dark"] .b.p{color:#0f1523}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .b.p{color:#0f1523}}
+.b.d{color:var(--rd)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:14px}
+.st{background:var(--sf);border:1px solid var(--bd);border-radius:6px;padding:10px 12px}
+.st b{font:700 26px/1 "Source Serif 4",Georgia,serif;display:block}.st span{font-size:12px;color:var(--mu)}
+.st.r b{color:var(--rd)}.st.a b{color:var(--am)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.bar input[type=search]{flex:1;min-width:150px;border:1px solid var(--bd);background:var(--sf);border-radius:6px;padding:8px 10px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px}
+.chip{white-space:nowrap;border:1px solid var(--bd);background:var(--sf);border-radius:99px;padding:4px 12px;font-size:13px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+:root[data-theme="dark"] .chip[aria-pressed=true]{color:#0f1523}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip[aria-pressed=true]{color:#0f1523}}
+.card{background:var(--sf);border:1px solid var(--bd);border-left:4px solid var(--bd);border-radius:6px;padding:12px 14px;margin-bottom:10px;display:grid;grid-template-columns:1fr auto;gap:6px 12px}
+.card.over{border-left-color:var(--rd)}.card.soon{border-left-color:#d98a1f}.card.ok{border-left-color:var(--gn)}.card.app{border-left-color:var(--ac)}
+.card h3{margin:0;font-size:16px;line-height:1.3}.meta{color:var(--mu);font-size:13px;word-break:break-word}
+.stamp{align-self:start;text-align:center;border:2px solid currentColor;border-radius:4px;padding:3px 9px;font:700 12px/1.25 "Public Sans",sans-serif;transform:rotate(-2.5deg);min-width:76px}
+.stamp big{display:block;font:700 22px/1.1 "Source Serif 4",Georgia,serif}
+.stamp.r{color:var(--rd);background:var(--rd2)}.stamp.a{color:var(--am);background:var(--am2)}.stamp.g{color:var(--gn);background:var(--gn2)}.stamp.n{color:var(--ac);background:var(--ac2)}
+.nx{grid-column:1/-1;font-size:14px}.nx b{font-weight:600}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--ac2);color:var(--ac);margin-right:4px}
+.acts{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}.acts .b{font-size:13px;padding:5px 10px;min-height:32px}
+details{grid-column:1/-1;font-size:13px}summary{cursor:pointer;color:var(--mu)}
+details ul{margin:6px 0 0;padding-left:18px}details li{margin:2px 0}
+.empty{text-align:center;padding:36px 12px;background:var(--sf);border:1px dashed var(--bd);border-radius:6px}
+.ov{position:fixed;inset:0;background:rgba(10,15,30,.55);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.md{background:var(--sf);width:100%;max-width:520px;max-height:92%;overflow:auto;border-radius:12px 12px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+@media(min-width:600px){.ov{align-items:center}.md{border-radius:10px}}
+.md h2{margin:0 0 10px;font:700 19px "Source Serif 4",Georgia,serif}
+label{display:block;font-size:13px;color:var(--mu);margin:10px 0 3px}
+.md input:not([type=checkbox]),.md select,.md textarea{width:100%;border:1px solid var(--bd);background:var(--bg);border-radius:6px;padding:8px 10px}
+.row{display:flex;gap:10px}.row>*{flex:1}.ck{display:flex;gap:8px;align-items:center;margin-top:12px;color:var(--tx);font-size:14px}
+.ft{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.hint{font-size:12px;color:var(--mu);margin-top:8px}
+.err{color:var(--rd);font-size:13px;margin-top:6px}
+</style></head><body><div id="auth"></div><div class="w" id="app" hidden>
+<header><div><h1>RTI Reply Tracker</h1><div class="sub" id="who">Right to Information Act, 2005. Deadlines counted for you.</div></div>
+<div style="display:flex;gap:6px"><button class="b" data-a="logout" id="lo" hidden>Log out</button><button class="b" id="th" aria-label="Switch theme">Theme</button><button class="b p" data-a="new">Add RTI</button></div></header>
+<div class="stats" id="stats"></div>
+<div class="bar"><input type="search" id="q" placeholder="Search title, authority, reg. no."><button class="b" data-a="export">Export CSV</button><button class="b" data-a="backup">Backup</button><button class="b" data-a="restore">Restore</button><input type="file" id="fi" accept=".json" hidden></div>
+<div class="chips" id="chips"></div>
+<div id="list"></div>
+<p class="hint">Dates follow the Act: 30 days for the PIO’s reply (48 hours if life or liberty is involved), 30 days to file a first appeal, 30 to 45 days for the appellate authority to decide, 90 days to file a second appeal with the Information Commission. Check the exact rules for your state. This is a tracking aid, not legal advice. Data stays in this browser; use Backup to keep a copy.</p>
+</div><div id="mroot"></div>
+<script>
+let K="",U=null,S=[],F="all",Q="",M=null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function load(){try{S=JSON.parse(localStorage.getItem(K)||"[]")||[]}catch(e){S=[]}}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=()=>iso(new Date());
+const P=s=>{const[a,b,c]=s.split("-").map(Number);return Date.UTC(a,b-1,c)};
+const add=(s,n)=>{const d=new Date(P(s)+n*864e5);return d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+String(d.getUTCDate()).padStart(2,"0")};
+const diff=(a,b)=>Math.round((P(a)-P(b))/864e5);
+const fd=s=>s?new Date(P(s)).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}):"";
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const SL={pending:"Awaiting reply",replied:"Replied",appeal1:"First appeal",appeal2:"Second appeal",closed:"Closed"};
+function lab(a){if(a.status==="appeal1"){if(a.a1Res)return a.a1Out==="Allowed"?"Appeal allowed":"Second appeal window";if(diff(add(a.a1On,30),today())<0)return"Second appeal window"}return SL[a.status]}
+function nxt(a){const t=today();let due=null,label="",k="n";
+ if(a.status==="pending"){const base=a.xferOn?add(a.xferOn,30):add(a.recv||a.filed,a.life?2:a.third?40:30);due=base;const d=diff(due,t);
+  if(d<0)return{due,d,k:"over",label:"Deemed refusal. File first appeal by "+fd(add(due,30)),stamp:"OVERDUE",big:-d+"d"};
+  return{due,d,k:d<=7?"soon":"ok",label:"Reply due "+fd(due),stamp:"LEFT",big:d+"d"}}
+ if(a.status==="replied"){if(a.outcome==="Full information")return{k:"ok",label:"Full reply received. Close it or appeal if something is missing.",stamp:"DONE",big:"✓",d:9999};
+  due=add(a.repliedOn,30);const d=diff(due,t);if(d<0)return{due,d,k:"n",label:"First appeal window closed "+fd(due),stamp:"LAPSED",big:"",d:9999};
+  return{due,d,k:d<=7?"soon":"app",label:"First appeal window closes "+fd(due),stamp:"APPEAL",big:d+"d"}}
+ if(a.status==="appeal1"){if(a.a1Res){if(a.a1Out==="Allowed")return{k:"ok",label:"Appeal allowed. Close the case once you have the information.",stamp:"DONE",big:"✓",d:9999};due=add(a.a1Res,90);const d=diff(due,t);return{due,d,k:d<0?"n":d<=7?"soon":"app",label:d<0?"Second appeal window closed "+fd(due):"Second appeal by "+fd(due),stamp:d<0?"LAPSED":"APPEAL",big:d<0?"":d+"d"}}
+  due=add(a.a1On,30);const d=diff(due,t),mx=add(a.a1On,45);
+  if(d<0)return{due,d,k:"over",label:"Appellate authority is late. Decision was due "+fd(due)+" (max "+fd(mx)+"). Second appeal by "+fd(add(due,90)),stamp:"LATE",big:-d+"d"};
+  return{due,d,k:d<=7?"soon":"app",label:"Appeal decision due "+fd(due)+" (max "+fd(mx)+")",stamp:"LEFT",big:d+"d"}}
+ if(a.status==="appeal2")return{k:"app",label:"Waiting for Information Commission hearing",stamp:"HEARING",big:"",d:9999};
+ return{k:"n",label:"Closed "+(a.closedOn?fd(a.closedOn):""),stamp:"CLOSED",big:"",d:9999}}
+function stats(){const o=S.filter(a=>a.status!=="closed"),x=S.map(nxt);
+ const rep=S.filter(a=>a.repliedOn),full=rep.filter(a=>a.outcome==="Full information").length;
+ const c=[["Total",S.length,""],["Awaiting reply",S.filter(a=>a.status==="pending").length,""],["Overdue",x.filter((n,i)=>S[i].status!=="closed"&&n.k==="over").length,"r"],["Due in 7 days",x.filter((n,i)=>S[i].status!=="closed"&&n.k==="soon").length,"a"],["In appeal",S.filter(a=>a.status==="appeal1"||a.status==="appeal2").length,""],["Full replies",rep.length?Math.round(full/rep.length*100)+"%":"-",""]];
+ $("#stats").innerHTML=c.map(([l,v,k])=>`<div class="st ${k}"><b>${v}</b><span>${l}</span></div>`).join("")}
+function match(a,n){if(F==="over"&&!(a.status!=="closed"&&n.k==="over"))return false;
+ if(F==="pending"&&a.status!=="pending")return false;if(F==="replied"&&a.status!=="replied")return false;
+ if(F==="appeal"&&a.status!=="appeal1"&&a.status!=="appeal2")return false;if(F==="closed"&&a.status!=="closed")return false;
+ if(Q){const h=(a.title+" "+a.authority+" "+a.reg).toLowerCase();if(!h.includes(Q))return false}return true}
+function acts(a){const b=(t,l,c="")=>`<button class="b ${c}" data-a="${t}" data-id="${a.id}">${l}</button>`;let r="";
+ if(a.status==="pending"){r+=b("reply","Record reply","p");if(nxt(a).k==="over")r+=b("a1","File first appeal")}
+ if(a.status==="replied"){if(a.outcome!=="Full information")r+=b("a1","File first appeal","p");r+=b("close","Close")}
+ if(a.status==="appeal1"){if(!a.a1Res)r+=b("a1res","Record decision","p");r+=b("a2","File second appeal")+b("close","Close")}
+ if(a.status==="appeal2")r+=b("close","Close","p");
+ if(a.status==="closed")r+=b("reopen","Reopen");
+ if(a.status==="replied"||a.status==="pending"&&nxt(a).k==="over"||a.status==="appeal1")r+=b("draft","Draft appeal");
+ return r+b("edit","Edit")+b("note","Add note")+b("del","Delete","d")}
+function render(){stats();
+ const ch=[["all","All"],["pending","Awaiting"],["over","Overdue"],["replied","Replied"],["appeal","In appeal"],["closed","Closed"]];
+ $("#chips").innerHTML=ch.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${F===k}">${l}</button>`).join("");
+ const L=S.map(a=>({a,n:nxt(a)})).filter(({a,n})=>match(a,n)).sort((x,y)=>{const o=a=>a.status==="closed"?1:0;if(o(x.a)!==o(y.a))return o(x.a)-o(y.a);return(x.n.d??9998)-(y.n.d??9998)});
+ if(!S.length){$("#list").innerHTML=`<div class="empty"><b>No RTI applications yet</b><p class="meta">Add your first application and its reply deadline is counted from the filing date.</p><button class="b p" data-a="new">Add RTI</button> <button class="b" data-a="sample">Load sample data</button></div>`;return}
+ if(!L.length){$("#list").innerHTML=`<div class="empty">Nothing matches this filter.</div>`;return}
+ $("#list").innerHTML=L.map(({a,n})=>{const sc=n.k==="over"?"r":n.k==="soon"?"a":n.k==="ok"?"g":"n";
+ return`<article class="card ${n.k}"><div><h3>${esc(a.title)}</h3><div class="meta">${esc(a.authority)}${a.level?" ("+esc(a.level)+")":""}${a.reg?" · Reg. "+esc(a.reg):""}<br>Filed ${fd(a.filed)}${a.recv?", received "+fd(a.recv):""} (${esc(a.mode)}${a.fee?", ₹"+esc(a.fee):""})</div></div>
+ <div class="stamp ${sc}">${n.big?`<big>${n.big}</big>`:""}${n.stamp}</div>
+ <div class="nx"><span class="tag">${lab(a)}</span>${a.life?'<span class="tag">Life or liberty</span>':""}${a.third?'<span class="tag">Third party</span>':""}<b>${esc(n.label)}</b></div>
+ <div class="acts">${acts(a)}</div>
+ <details><summary>History (${a.log.length})</summary><ul>${a.log.slice().reverse().map(l=>`<li>${fd(l.d)}: ${esc(l.t)}</li>`).join("")}</ul></details></article>`}).join("")}
+function logit(a,t,d){a.log.push({d:d||today(),t})}
+function mod(h,id){M=id||null;$("#mroot").innerHTML=`<div class="ov" data-x="1"><div class="md" role="dialog" aria-modal="true">${h}</div></div>`;const f=$("#mroot input,#mroot textarea");if(f)f.focus()}
+function shut(){$("#mroot").innerHTML="";M=null}
+const dt=(id="d",v=today())=>`<label for="${id}">Date</label><input type="date" id="${id}" value="${v}" max="${add(today(),1)}">`;
+const ftr=(l="Save")=>`<div class="err" id="er"></div><div class="ft"><button class="b" data-a="shut">Cancel</button><button class="b p" data-a="ok">${l}</button></div>`;
+function act(t,id){const a=S.find(x=>x.id===id);
+ if(t==="new"||t==="edit"){const e=a||{filed:today(),mode:"Online",fee:"10",level:"Central"},o=(v,l)=>l.map(x=>`<option${x===v?" selected":""}>${x}</option>`).join("");
+ return mod(`<h2>${a?"Edit":"Add"} RTI application</h2><label for="ti">What information did you ask for?</label><input id="ti" value="${esc(e.title)}" placeholder="e.g. Road repair records, Ward 12"><label for="au">Public authority / PIO</label><input id="au" list="dl" value="${esc(e.authority)}" placeholder="e.g. Municipal Corporation, Works Dept."><datalist id="dl">${[...new Set(S.map(x=>x.authority))].map(x=>`<option value="${esc(x)}">`).join("")}</datalist><div class="row"><div><label for="lv">Level</label><select id="lv">${o(e.level,["Central","State","Local"])}</select></div><div><label for="mo">Filed via</label><select id="mo">${o(e.mode,["Online","Post","In person"])}</select></div></div><div class="row"><div><label for="rg">Registration no.</label><input id="rg" value="${esc(e.reg)}"></div><div><label for="fe">Fee paid (₹)</label><input id="fe" inputmode="decimal" value="${esc(e.fee)}"></div></div><div class="row"><div><label for="d">Date filed</label><input type="date" id="d" value="${e.filed}" max="${today()}"></div><div><label for="rc">Date PIO received it</label><input type="date" id="rc" value="${e.recv||""}"></div></div><p class="hint">If you know the received date, deadlines count from it.</p><label class="ck"><input type="checkbox" id="lf"${e.life?" checked":""}> Concerns life or liberty (48-hour reply)</label><label class="ck"><input type="checkbox" id="tp"${e.third?" checked":""}> Involves a third party (40-day reply, Section 11)</label>${ftr(a?"Save changes":"Add application")}`,a?id+"|edit":"new")}
+ if(t==="reply")return mod(`<h2>Record the reply</h2>${dt()}<label for="oc">What did you receive?</label><select id="oc"><option>Full information</option><option>Partial information</option><option>Rejected or exempted</option><option>Transferred to another authority</option><option>Asked for extra fee</option></select><label for="nt">Note (optional)</label><textarea id="nt" rows="2"></textarea><p class="hint">Transfers restart the 30-day count from the transfer date. A fee demand keeps the case awaiting.</p>${ftr()}`,id+"|reply");
+ if(t==="a1")return mod(`<h2>First appeal filed</h2>${dt()}<p class="hint">Filed to the First Appellate Authority under Section 19(1).</p>${ftr()}`,id+"|a1");
+ if(t==="a1res")return mod(`<h2>Appeal decision received</h2>${dt()}<label for="oc">Decision</label><select id="oc"><option>Allowed</option><option>Partly allowed</option><option>Dismissed</option><option>No decision in time</option></select>${ftr()}`,id+"|a1res");
+ if(t==="a2")return mod(`<h2>Second appeal filed</h2>${dt()}<p class="hint">Filed with the Central or State Information Commission under Section 19(3).</p>${ftr()}`,id+"|a2");
+ if(t==="close")return mod(`<h2>Close this case</h2>${dt()}<label for="nt">Outcome note (optional)</label><textarea id="nt" rows="2"></textarea>${ftr("Close case")}`,id+"|close");
+ if(t==="note")return mod(`<h2>Add a note</h2><label for="nt">Note</label><textarea id="nt" rows="3"></textarea>${ftr()}`,id+"|note");
+ if(t==="reopen"){a.status=a.a2On?"appeal2":a.a1On?"appeal1":a.repliedOn?"replied":"pending";logit(a,"Reopened");save();return render()}
+ if(t==="del"){if(a._c){S=S.filter(x=>x.id!==id)}else{a._c=1;setTimeout(()=>{delete a._c;render()},3500);}save();return render()}
+ if(t==="draft"){const ap=a.status==="appeal1"&&a.a1Res?"Information Commission (second appeal, Section 19(3))":"First Appellate Authority (Section 19(1))";
+  const why=a.status==="pending"?"I have not received any reply within the 30 days allowed by Section 7(1).":a.outcome&&a.outcome!=="Full information"?"The reply dated "+fd(a.repliedOn)+" is "+a.outcome.toLowerCase()+" and does not satisfy my request.":"I am aggrieved by the decision on my request.";
+  const tx=`To,\nThe First Appellate Authority,\n${a.authority}\n\nSubject: Appeal under Section 19(1) of the RTI Act, 2005\n\nSir or Madam,\n\nI filed an RTI application${a.reg?" (Reg. no. "+a.reg+")":""} on ${fd(a.filed)} seeking: ${a.title}.\n\n${why}\n\nI request you to direct the Public Information Officer to provide the complete information sought, free of charge as applicable, and to consider action under Section 20 for the delay or refusal.\n\nYours faithfully,\n[Name, address, contact]\nDate: ${fd(today())}\n\n(Addressed to: ${ap}. Edit before sending.)`;
+  return mod(`<h2>Draft appeal</h2><textarea id="dr" rows="14" readonly>${esc(tx)}</textarea><div class="ft"><button class="b" data-a="shut">Close</button><button class="b p" data-a="copy">Copy text</button></div>`)}
+ if(t==="export"){const h=["Title","Authority","Reg no","Filed","Status","Next deadline","Replied on","Outcome"];
+  const r=S.map(a=>[a.title,a.authority,a.reg,a.filed,SL[a.status],nxt(a).due||"",a.repliedOn||"",a.outcome||""]);
+  dl("rti-tracker.csv","text/csv",[h].concat(r).map(x=>x.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(",")).join("\n"))}
+ if(t==="backup")dl("rti-backup.json","application/json",JSON.stringify(S,null,1));
+ if(t==="restore")$("#fi").click();
+ if(t==="sample"){const n=today();S=[{id:uid(),title:"Pothole repair spending, ward 12",authority:"Municipal Corporation, Works Dept.",reg:"MCD/R/2026/10442",filed:add(n,-41),mode:"Online",fee:"10",status:"pending",log:[{d:add(n,-41),t:"Application filed"}]},{id:uid(),title:"School mid-day meal inspection reports",authority:"District Education Office",reg:"DEO/2026/778",filed:add(n,-26),mode:"Post",fee:"10",status:"pending",log:[{d:add(n,-26),t:"Application filed"}]},{id:uid(),title:"Ration shop licence list",authority:"Food and Civil Supplies Dept.",reg:"FCS/2026/331",filed:add(n,-50),mode:"Online",fee:"10",status:"replied",repliedOn:add(n,-12),outcome:"Partial information",log:[{d:add(n,-50),t:"Application filed"},{d:add(n,-12),t:"Reply: Partial information"}]}];save();render()}}
+function dl(n,m,c){try{const u=URL.createObjectURL(new Blob([c],{type:m})),e=document.createElement("a");e.href=u;e.download=n;e.click();setTimeout(()=>URL.revokeObjectURL(u),500)}catch(e){}
+ mod(`<h2>Your data</h2><p class="hint">If the download did not start, copy this text and save it as ${esc(n)}.</p><textarea rows="8" readonly>${esc(c)}</textarea><div class="ft"><button class="b" data-a="shut">Close</button></div>`)}
+function ok(){const[id,t]=(M||"").split("|");const g=i=>($("#"+i)||{}).value||"";const er=m=>$("#er").textContent=m;
+ if(M==="new"||t==="edit"){const ti=g("ti").trim(),au=g("au").trim(),d=g("d"),rc=g("rc");if(!ti||!au)return er("Add what you asked for and the authority.");if(!d)return er("Pick the filing date.");if(d>today())return er("The filing date cannot be in the future.");if(rc&&rc<d)return er("The received date cannot be before the filing date.");const v={title:ti,authority:au,level:g("lv"),reg:g("rg").trim(),filed:d,recv:rc,mode:g("mo"),fee:g("fe").trim(),life:$("#lf").checked,third:$("#tp").checked};
+  if(M==="new")S.unshift({id:uid(),...v,status:"pending",log:[{d,t:"Application filed"}]});else{const a=S.find(x=>x.id===id);if(!a)return shut();Object.assign(a,v);logit(a,"Application details edited")}save();shut();return render()}
+ const a=S.find(x=>x.id===id);if(!a)return shut();const d=g("d");if(t!=="note"&&!d)return er("Pick a date.");
+ if(t!=="note"&&d<a.filed)return er("That date is before the filing date.");
+ if(t==="reply"){const o=g("oc"),nt=g("nt").trim();if(o==="Transferred to another authority"){a.xferOn=d;logit(a,"Transferred to another authority. New 30-day count started"+(nt?": "+nt:""),d)}
+  else if(o==="Asked for extra fee"){logit(a,"Fee demanded"+(nt?": "+nt:""),d)}else{a.status="replied";a.repliedOn=d;a.outcome=o;logit(a,"Reply: "+o+(nt?". "+nt:""),d)}}
+ if(t==="a1"){a.status="appeal1";a.a1On=d;logit(a,"First appeal filed",d)}
+ if(t==="a1res"){a.a1Res=d;a.a1Out=g("oc");logit(a,"Appeal decision: "+g("oc"),d)}
+ if(t==="a2"){a.status="appeal2";a.a2On=d;logit(a,"Second appeal filed with Information Commission",d)}
+ if(t==="close"){a.status="closed";a.closedOn=d;logit(a,"Closed"+(g("nt").trim()?": "+g("nt").trim():""),d)}
+ if(t==="note"){if(!g("nt").trim())return er("Write a note first.");logit(a,g("nt").trim())}
+ save();shut();render()}
+document.addEventListener("click",e=>{const t=e.target;
+ if(t.dataset&&t.dataset.x&&t===e.target&&t.classList.contains("ov"))return shut();
+ const f=t.closest("[data-f]");if(f){F=f.dataset.f;return render()}
+ const b=t.closest("[data-a]");if(!b)return;const a=b.dataset.a;
+ if(["login","signup","gosign","gologin","logout"].includes(a))return authAct(a);
+ if(a==="shut")return shut();if(a==="ok")return ok();
+ if(a==="copy"){const x=$("#dr");x.select();try{navigator.clipboard.writeText(x.value)}catch(_){}b.textContent="Selected. Copy if needed";return}
+ act(a,b.dataset.id)});
+$("#q").addEventListener("input",e=>{Q=e.target.value.toLowerCase().trim();render()});
+$("#fi").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d))throw 0;S=d;save();render()}catch(_){mod(`<h2>Could not restore</h2><p>This file is not a tracker backup. Choose a file made with Backup.</p><div class="ft"><button class="b" data-a="shut">Close</button></div>`)}};r.readAsText(f)});
+$("#th").addEventListener("click",()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dark?"light":"dark"});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")shut()});
+const UK="rti.users",SK="rti.sess";
+const gu=()=>{try{return JSON.parse(localStorage.getItem(UK)||"[]")}catch(e){return[]}};
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+const hx=async(p,s)=>hex(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s+":"+p)));
+function enter(u){U=u;K="rti.v1."+u.id;try{localStorage.setItem(SK,u.id)}catch(e){}load();$("#auth").innerHTML="";$("#app").hidden=false;$("#lo").hidden=false;$("#who").textContent="Signed in as "+u.name;render()}
+function authUI(m){const s=m==="signup";$("#auth").innerHTML=`<div class="ov" style="align-items:center;background:var(--bg)"><div class="md" style="border-radius:10px"><h2>${s?"Create account":"Log in"}</h2>${s?'<label for="xn">Name</label><input id="xn" autocomplete="name">':""}<label for="xc">Email or 10-digit mobile</label><input id="xc" autocomplete="username"><label for="xp">Password</label><input id="xp" type="password" autocomplete="${s?"new":"current"}-password">${s?'<label for="xq">Confirm password</label><input id="xq" type="password" autocomplete="new-password">':""}<div class="err" id="xe" role="alert"></div><div class="ft"><button class="b" data-a="${s?"gologin":"gosign"}">${s?"I have an account":"Create account"}</button><button class="b p" data-a="${s?"signup":"login"}">${s?"Sign up":"Log in"}</button></div><p class="hint">Accounts and data stay in this browser only.</p></div></div>`}
+async function authAct(a){
+ if(a==="logout"){try{localStorage.removeItem(SK)}catch(e){}U=null;S=[];shut();$("#app").hidden=true;$("#lo").hidden=true;return authUI("login")}
+ if(a==="gosign")return authUI("signup");if(a==="gologin")return authUI("login");
+ const g=i=>($("#"+i)||{}).value||"",er=m=>$("#xe").textContent=m,c=g("xc").trim().toLowerCase(),p=g("xp"),us=gu();
+ if(!window.crypto||!crypto.subtle)return er("This browser cannot hash passwords here. Open the page over HTTPS.");
+ if(a==="login"){const u=us.find(x=>x.contact===c);if(!u||await hx(p,u.salt)!==u.hash)return er("Wrong contact or password.");return enter(u)}
+ const n=g("xn").trim();if(!n)return er("Enter your name.");if(!/^\S+@\S+\.\S+$/.test(c)&&!/^\d{10}$/.test(c))return er("Enter a valid email or a 10-digit mobile number.");if(p.length<6)return er("Password must be at least 6 characters.");if(p!==g("xq"))return er("Passwords do not match.");if(us.some(x=>x.contact===c))return er("This contact is already registered. Log in instead.");
+ const salt=hex(crypto.getRandomValues(new Uint8Array(12))),u={id:uid(),name:n,contact:c,salt,hash:await hx(p,salt)};
+ try{localStorage.setItem(UK,JSON.stringify(us.concat(u)));if(!us.length){const o=localStorage.getItem("rti.v1");if(o)localStorage.setItem("rti.v1."+u.id,o)}}catch(e){}
+ enter(u)}
+(()=>{let id=null;try{id=localStorage.getItem(SK)}catch(e){}const u=gu().find(x=>x.id===id);u?enter(u):authUI(gu().length?"login":"signup")})();
+</script></body></html>
